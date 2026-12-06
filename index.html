@@ -860,7 +860,7 @@ html{scroll-behavior:auto}
 {
   /* ===== Configura tu tienda aquí ===== */
   const CFG = {
-    whatsapp: '',                                    // tu número con indicativo 57, solo dígitos (ej. 573001234567)
+    whatsapp: '573508676976',                                    // tu número con indicativo 57, solo dígitos (ej. 573001234567)
     fin: new Date('2026-12-18T23:59:59-05:00'),      // hasta aquí van los precios de lanzamiento (hora de Bogotá)
     entregaHasta: '2026-12-24',                      // última fecha de entrega que se puede elegir
     precios: {                                       // precios de lanzamiento, en pesos (COP)
@@ -1715,7 +1715,7 @@ html{scroll-behavior:auto}
     try { navigator.clipboard.writeText(waText()).then(() => { b.textContent = 'Copiado'; }, () => { b.textContent = 'No se pudo copiar'; }); }
     catch (err) { b.textContent = 'No se pudo copiar'; }
   });
-  if (CFG.whatsapp) $('#waFoot').innerHTML = `<a href="https://wa.me/${esc(CFG.whatsapp)}" target="_blank" rel="noopener">WhatsApp +${esc(CFG.whatsapp)}</a>`;
+  if (CFG.whatsapp) $('#waFoot').innerHTML = `<a href="https://wa.me/${esc(CFG.whatsapp)}" target="_blank" rel="noopener">WhatsApp ${esc(CFG.whatsapp.replace(/^57(\d{3})(\d{3})(\d{4})$/, '+57 $1 $2 $3').replace(/^(\d)/, '+$1'))}</a>`;
 
   const nav = $('#nav');
   const onScroll = () => nav.classList.toggle('sc', window.scrollY > 8);
